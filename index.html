@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B1_M2_001 : Comment et pourquoi se former à la collecte et au calcul des variables de paie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #F3F4F6;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flowchart-step {
+            background-color: #1F2937;
+            border: 1px solid #4B5563;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            flex-grow: 1;
+            min-width: 180px;
+        }
+        .flowchart-arrow {
+            color: #F59E0B;
+            font-size: 2.5rem;
+            line-height: 1;
+            align-self: center;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+
+        <header class="text-center my-12">
+            <h1 class="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 mb-4">La Maîtrise de la Paie</h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">B1_M2_001 : Comment et pourquoi se former à la collecte et au calcul des variables de paie</p>
+            <p class="text-md text-gray-400 mt-4">Conçu par <span class="font-bold text-fuchsia-400">Mathilde Martine PAISLEY</span></p>
+        </header>
+
+        <section class="my-16">
+            <h2 class="text-3xl font-bold text-center mb-2 text-fuchsia-400">Pourquoi est-ce si crucial ?</h2>
+            <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">Une paie juste et conforme est le pilier de la confiance en entreprise. Se former est un investissement stratégique aux bénéfices multiples.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-800 p-6 rounded-lg shadow-2xl text-center border-t-4 border-green-400">
+                    <div class="text-5xl mb-4">⚖️</div>
+                    <h3 class="text-xl font-bold mb-2 text-green-400">Conformité & Sécurité</h3>
+                    <p class="text-gray-400">Évitez les redressements URSSAF et les litiges coûteux en maîtrisant une législation complexe et en constante évolution.</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-lg shadow-2xl text-center border-t-4 border-blue-400">
+                    <div class="text-5xl mb-4">🚀</div>
+                    <h3 class="text-xl font-bold mb-2 text-blue-400">Performance & Optimisation</h3>
+                    <p class="text-gray-400">Transformez la paie en un levier de performance RH grâce à des données fiables, une communication transparente et des processus efficaces.</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-lg shadow-2xl text-center border-t-4 border-amber-400">
+                    <div class="text-5xl mb-4">📈</div>
+                    <h3 class="text-xl font-bold mb-2 text-amber-400">Carrière & Évolution</h3>
+                    <p class="text-gray-400">Développez des compétences très recherchées et ouvrez la porte à des postes à plus hautes responsabilités en gestion sociale.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="my-20 bg-gray-800 p-8 rounded-lg shadow-2xl">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4 text-fuchsia-400">Les Risques d'une Paie non Maîtrisée</h2>
+                    <p class="text-gray-400 mb-4">Les erreurs de paie ne sont jamais anodines. Elles se traduisent par des conséquences financières et juridiques directes pour l'entreprise. La répartition des risques souligne l'importance critique des contrôles URSSAF.</p>
+                    <div class="text-sm text-gray-500">
+                        <p class="font-bold">Exemple : Les Mini Vénère</p>
+                        <p>Si Mathilde Martine Paisley oublie la revalorisation annuelle du SMIC, son cabinet de consulting s'expose à un redressement URSSAF pour tous les salariés concernés, comme Thierry le consultant DevOps, en plus d'un potentiel litige prud'homal.</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="risksChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="my-20">
+            <h2 class="text-3xl font-bold text-center mb-2 text-fuchsia-400">Votre Feuille de Route Formation</h2>
+            <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">La compétence en paie se construit via un parcours d'apprentissage diversifié. L'efficacité maximale est atteinte en combinant théorie, pratique et veille continue.</p>
+            <div class="bg-gray-800 p-8 rounded-lg shadow-2xl">
+                 <div class="chart-container h-96 max-h-[500px]">
+                    <canvas id="trainingEffectivenessChart"></canvas>
+                </div>
+            </div>
+        </section>
+        
+        <section class="my-20">
+            <h2 class="text-3xl font-bold text-center mb-12 text-fuchsia-400">Le Processus de Paie : De la Donnée au Bulletin</h2>
+            <div class="flex flex-col md:flex-row items-stretch justify-center gap-4 flex-wrap">
+                <div class="flowchart-step">
+                    <div class="text-3xl mb-2">📥</div>
+                    <h3 class="font-bold text-lg">1. Collecte</h3>
+                    <p class="text-sm text-gray-400">Recueillir les variables : heures, absences, primes, congés...</p>
+                </div>
+                <div class="flowchart-arrow hidden md:block">→</div>
+                <div class="flowchart-step">
+                     <div class="text-3xl mb-2">🔍</div>
+                    <h3 class="font-bold text-lg">2. Contrôle</h3>
+                    <p class="text-sm text-gray-400">Vérifier la conformité des justificatifs et la cohérence des données.</p>
+                </div>
+                <div class="flowchart-arrow hidden md:block">→</div>
+                 <div class="flowchart-step">
+                     <div class="text-3xl mb-2">🧮</div>
+                    <h3 class="font-bold text-lg">3. Calcul</h3>
+                    <p class="text-sm text-gray-400">Appliquer les règles légales et conventionnelles pour calculer le brut, les cotisations et le net.</p>
+                </div>
+                 <div class="flowchart-arrow hidden md:block">→</div>
+                <div class="flowchart-step">
+                    <div class="text-3xl mb-2">📄</div>
+                    <h3 class="font-bold text-lg">4. Édition & DSN</h3>
+                    <p class="text-sm text-gray-400">Générer les bulletins de paie et préparer la Déclaration Sociale Nominative.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="my-20 text-center">
+            <h2 class="text-3xl font-bold mb-4 text-fuchsia-400">Vos Sources de Référence</h2>
+            <p class="text-gray-400 mb-8 max-w-2xl mx-auto">Pour une veille réglementaire infaillible, privilégiez toujours les sources officielles. Ce sont vos meilleurs alliés pour une paie juste et conforme.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://www.urssaf.fr/" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition-transform transform hover:scale-105">URSSAF</a>
+                <a href="https://boss.gouv.fr/" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-full transition-transform transform hover:scale-105">BOSS.fr</a>
+                <a href="https://code.travail.gouv.fr/" target="_blank" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-full transition-transform transform hover:scale-105">Code du Travail Numérique</a>
+                <a href="https://www.legifrance.gouv.fr/" target="_blank" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-full transition-transform transform hover:scale-105">Légifrance</a>
+            </div>
+        </section>
+
+        <footer class="text-center mt-16 py-8 border-t border-gray-700">
+            <p class="text-gray-500">Infographie réalisée à des fins de formation. Données de visualisation à titre illustratif.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const FONT_COLOR = '#F3F4F6';
+            const GRID_COLOR = '#4B5563';
+
+            const wrapLabel = (label) => {
+                const maxLength = 16;
+                if (label.length <= maxLength) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            };
+            
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+
+            const defaultPlugins = {
+                legend: {
+                    labels: {
+                        color: FONT_COLOR,
+                        font: {
+                            size: 14
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            };
+
+            const risksCtx = document.getElementById('risksChart').getContext('2d');
+            new Chart(risksCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Redressements URSSAF', 'Litiges Salariés', 'Impacts Fiscaux & Autres'],
+                    datasets: [{
+                        label: 'Répartition des Risques',
+                        data: [55, 35, 10],
+                        backgroundColor: [
+                            'rgba(217, 70, 239, 0.8)',
+                            'rgba(96, 165, 250, 0.8)',
+                            'rgba(251, 146, 60, 0.8)'
+                        ],
+                        borderColor: [
+                            '#d946ef',
+                            '#60a5fa',
+                            '#f97316'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: defaultPlugins
+                }
+            });
+
+            const trainingCtx = document.getElementById('trainingEffectivenessChart').getContext('2d');
+            const originalLabels = ['Formations Certifiantes', 'Pratique sur Outils Dédiés', 'Veille Réglementaire Active', 'Réseau Professionnel'];
+            const wrappedLabels = originalLabels.map(wrapLabel);
+            
+            new Chart(trainingCtx, {
+                type: 'bar',
+                data: {
+                    labels: wrappedLabels,
+                    datasets: [{
+                        label: 'Efficacité perçue de la méthode',
+                        data: [90, 85, 75, 60],
+                        backgroundColor: [
+                            'rgba(52, 211, 153, 0.7)',
+                            'rgba(59, 130, 246, 0.7)',
+                            'rgba(245, 158, 11, 0.7)',
+                            'rgba(239, 68, 68, 0.7)'
+                        ],
+                        borderColor: [
+                            '#34d399',
+                            '#3b82f6',
+                            '#f59e0b',
+                            '#ef4444'
+                        ],
+                        borderWidth: 2,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                color: GRID_COLOR
+                            },
+                            ticks: {
+                                color: FONT_COLOR
+                            }
+                        },
+                        y: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: FONT_COLOR
+                            }
+                        }
+                    },
+                    plugins: {
+                        ...defaultPlugins,
+                        legend: {
+                           display: false
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
